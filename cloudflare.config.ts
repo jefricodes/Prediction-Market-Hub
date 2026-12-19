@@ -18,10 +18,10 @@ export default defineConfig({
 		],
 		env: {
 			DB: bindings.d1({
-				name: "prediction-market-",
+				name: "my-emdash-site",
 			}),
 			MEDIA: bindings.r2({
-				name: "prediction-market-hub-media",
+				name: "my-emdash-media",
 			}),
 			EMDASH_ROOMS: bindings.durableObject({
 				worker: "my-emdash-site",
