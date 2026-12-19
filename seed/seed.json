@@ -1,0 +1,1453 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Prediction Market Hub",
+		"description": "Prediction Market Hub — analysis and explainers on prediction markets, event contracts, and forecasting."
+	},
+	"settings": {
+		"tagline": "Follow the smart money on future events.",
+		"title": "Prediction Market Hub"
+	},
+	"blockTypes": [],
+	"collections": [
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/pages/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		},
+		{
+			"slug": "posts",
+			"label": "Posts",
+			"labelSingular": "Post",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/posts/{slug}",
+			"commentsEnabled": true,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured Image",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Excerpt",
+					"type": "text"
+				}
+			]
+		}
+	],
+	"defaultLocale": "en",
+	"taxonomies": [
+		{
+			"id": "tax:category",
+			"name": "category",
+			"label": "Categories",
+			"labelSingular": "Category",
+			"hierarchical": true,
+			"collections": [
+				"posts"
+			]
+		},
+		{
+			"id": "tax:tag",
+			"name": "tag",
+			"label": "Tags",
+			"labelSingular": "Tag",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"id": "term:tag:platforms",
+					"slug": "platforms",
+					"label": "platforms"
+				},
+				{
+					"id": "term:tag:polymarket",
+					"slug": "polymarket",
+					"label": "polymarket"
+				},
+				{
+					"id": "term:tag:kalshi",
+					"slug": "kalshi",
+					"label": "kalshi"
+				},
+				{
+					"id": "term:tag:comparison",
+					"slug": "comparison",
+					"label": "comparison"
+				},
+				{
+					"id": "term:tag:mechanics",
+					"slug": "mechanics",
+					"label": "mechanics"
+				},
+				{
+					"id": "term:tag:explainer",
+					"slug": "explainer",
+					"label": "explainer"
+				},
+				{
+					"id": "term:tag:beginners",
+					"slug": "beginners",
+					"label": "beginners"
+				},
+				{
+					"id": "term:tag:trends",
+					"slug": "trends",
+					"label": "trends"
+				},
+				{
+					"id": "term:tag:finance",
+					"slug": "finance",
+					"label": "finance"
+				},
+				{
+					"id": "term:tag:news",
+					"slug": "news",
+					"label": "news"
+				},
+				{
+					"id": "term:tag:market-psychology",
+					"slug": "market-psychology",
+					"label": "market-psychology"
+				},
+				{
+					"id": "term:tag:whales",
+					"slug": "whales",
+					"label": "whales"
+				},
+				{
+					"id": "term:tag:analysis",
+					"slug": "analysis",
+					"label": "analysis"
+				},
+				{
+					"id": "term:tag:strategy",
+					"slug": "strategy",
+					"label": "strategy"
+				},
+				{
+					"id": "term:tag:odds",
+					"slug": "odds",
+					"label": "odds"
+				},
+				{
+					"id": "term:tag:macro",
+					"slug": "macro",
+					"label": "macro"
+				},
+				{
+					"id": "term:tag:economics",
+					"slug": "economics",
+					"label": "economics"
+				},
+				{
+					"id": "term:tag:forecasting",
+					"slug": "forecasting",
+					"label": "forecasting"
+				},
+				{
+					"id": "term:tag:metaculus",
+					"slug": "metaculus",
+					"label": "metaculus"
+				},
+				{
+					"id": "term:tag:community",
+					"slug": "community",
+					"label": "community"
+				},
+				{
+					"id": "term:tag:guide",
+					"slug": "guide",
+					"label": "guide"
+				},
+				{
+					"id": "term:tag:trading-tips",
+					"slug": "trading-tips",
+					"label": "trading-tips"
+				},
+				{
+					"id": "term:tag:history",
+					"slug": "history",
+					"label": "history"
+				},
+				{
+					"id": "term:tag:culture",
+					"slug": "culture",
+					"label": "culture"
+				},
+				{
+					"id": "term:tag:tips",
+					"slug": "tips",
+					"label": "tips"
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"id": "menu:primary",
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Home",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/pages/about"
+				},
+				{
+					"type": "custom",
+					"label": "Posts",
+					"url": "/posts"
+				}
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "sidebar",
+			"label": "Sidebar",
+			"description": "Widget area displayed on single post pages",
+			"widgets": [
+				{
+					"type": "component",
+					"title": "Search",
+					"componentId": "core:search"
+				},
+				{
+					"type": "component",
+					"title": "Categories",
+					"componentId": "core:categories"
+				},
+				{
+					"type": "component",
+					"title": "Tags",
+					"componentId": "core:tags"
+				},
+				{
+					"type": "component",
+					"title": "Recent Posts",
+					"componentId": "core:recent-posts",
+					"props": {
+						"count": 5,
+						"showDate": true
+					}
+				},
+				{
+					"type": "component",
+					"title": "Archives",
+					"componentId": "core:archives",
+					"props": {
+						"type": "monthly",
+						"limit": 6
+					}
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Footer",
+			"description": "Widget area displayed in the site footer",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "About",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A blog about software, design, and the occasional stray thought.",
+									"_key": "k1"
+								}
+							],
+							"_key": "k0"
+						}
+					]
+				}
+			]
+		}
+	],
+	"sections": [
+		{
+			"slug": "about-author",
+			"title": "About the Author",
+			"content": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "A software developer who writes about building things on the web. Based somewhere with good coffee and reliable internet.",
+							"_key": "k1"
+						}
+					],
+					"_key": "k0"
+				}
+			],
+			"description": "Brief author bio for use in posts or pages",
+			"keywords": [
+				"author",
+				"bio",
+				"about"
+			],
+			"source": "theme"
+		},
+		{
+			"slug": "newsletter-signup",
+			"title": "Newsletter Signup",
+			"content": [
+				{
+					"_type": "block",
+					"style": "h3",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Stay in the loop",
+							"_key": "k1"
+						}
+					],
+					"_key": "k0"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Get notified when new posts are published. No spam, unsubscribe anytime.",
+							"_key": "k3"
+						}
+					],
+					"_key": "k2"
+				}
+			],
+			"description": "A call-to-action block for newsletter subscriptions",
+			"keywords": [
+				"newsletter",
+				"subscribe",
+				"email",
+				"cta"
+			],
+			"source": "theme"
+		}
+	],
+	"content": {
+		"posts": [
+			{
+				"id": "posts:research-routine-for-prediction-markets",
+				"slug": "research-routine-for-prediction-markets",
+				"status": "draft",
+				"data": {
+					"title": "How to Build a Simple Research Routine Before Buying a Single Share",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "1hgqqi9gs",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "1hgqqi9gs:s0",
+									"text": "The best thing about prediction markets is that you don't need to be a genius to spot a mispriced contract—you just need to be "
+								},
+								{
+									"_type": "span",
+									"_key": "1hgqqi9gs:s1",
+									"text": "slightly more disciplined",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "1hgqqi9gs:s2",
+									"text": " than the person clicking buy out of impulse."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "jr2o8apyl",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "jr2o8apyl:s0",
+									"text": "Before entering any position, run through this quick five-minute checklist:"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "plddaif6n",
+							"style": "normal",
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "plddaif6n:s0",
+									"text": "Read the resolution rules word for word:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "plddaif6n:s1",
+									"text": " Check the exact deadline, time zone, and official data source. Make sure there are no edge cases that could void or flip your thesis."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "wkyw3j7kv",
+							"style": "normal",
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "wkyw3j7kv:s0",
+									"text": "Look at the 7-day price chart:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "wkyw3j7kv:s1",
+									"text": " Did the odds just spike on a rumor that hasn't been confirmed yet? Chasing vertical green candles usually means buying at the worst possible moment."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "x93r2i6nr",
+							"style": "normal",
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "x93r2i6nr:s0",
+									"text": "Ask what the other side knows:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "x93r2i6nr:s1",
+									"text": " If you think Yes is an obvious bargain at 35%, stop and ask why thousands of other people are happily selling it to you at that price. If you can't explain the opposing case, you probably missed a key piece of news."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "4px0uqtl2",
+							"style": "normal",
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "4px0uqtl2:s0",
+									"text": "Size your position calmly:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "4px0uqtl2:s1",
+									"text": " Treat every trade like a probability exercise, not a lottery ticket. Even an 80% favorite loses one out of every five times."
+								}
+							]
+						}
+					],
+					"excerpt": "Good forecasters don't rely on gut feelings. Here is a 5-minute checklist to sanity-check any market before you put money down."
+				},
+				"taxonomies": {
+					"tag": [
+						"beginners",
+						"strategy",
+						"tips"
+					]
+				}
+			},
+			{
+				"id": "posts:history-of-prediction-markets",
+				"slug": "history-of-prediction-markets",
+				"status": "draft",
+				"data": {
+					"title": "From 1988 Iowa Elections to Billions in Volume: A Quick History of Event Trading",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "q18qleni3",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "q18qleni3:s0",
+									"text": "It is easy to think prediction markets were invented yesterday alongside crypto apps and viral election trackers. In reality, modern event trading started in a university basement back in 1988."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "7vqw9r6ki",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "7vqw9r6ki:s0",
+									"text": "That year, researchers at the University of Iowa launched the "
+								},
+								{
+									"_type": "span",
+									"_key": "7vqw9r6ki:s1",
+									"text": "Iowa Electronic Markets (IEM)",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "7vqw9r6ki:s2",
+									"text": "—a small, real-money academic experiment where traders bought contracts on the U.S. presidential race. Even with strict $500 account caps and tiny volume by today's standards, the IEM consistently beat major national polling firms at predicting final vote shares."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "x1hbvtybm",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "x1hbvtybm:s0",
+									"text": "What Changed?\n",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "x1hbvtybm:s1",
+									"text": "For decades, strict regulations and clunky payment systems kept prediction markets trapped as niche academic projects or offshore curiosity sites. Over the last few years, two things collided: global crypto rails made instant, borderless settlement possible, and landmark U.S. court wins opened the door for regulated event exchanges. What started as a classroom experiment now moves tens of billions of dollars a month."
+								}
+							]
+						}
+					],
+					"excerpt": "Prediction markets feel like a brand-new internet trend, but researchers have been testing them quietly for nearly forty years."
+				},
+				"taxonomies": {
+					"tag": [
+						"explainer",
+						"history",
+						"culture"
+					]
+				}
+			},
+			{
+				"id": "posts:liquidity-and-spreads-prediction-markets",
+				"slug": "liquidity-and-spreads-prediction-markets",
+				"status": "draft",
+				"data": {
+					"title": "Liquidity and Spreads: The Hidden Costs Nobody Tells New Traders About",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "rmz2876wn",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "rmz2876wn:s0",
+									"text": "One of the quickest lessons every newcomer learns is the difference between the displayed price and the price you actually get."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "bn4g3caom",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "bn4g3caom:s0",
+									"text": "Suppose a market shows Yes at 60 cents. You click buy, only to realize the cheapest available seller is asking 63 cents, while the highest buyer is only offering 57 cents. That 6-cent gap is called the "
+								},
+								{
+									"_type": "span",
+									"_key": "bn4g3caom:s1",
+									"text": "bid-ask spread",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "bn4g3caom:s2",
+									"text": "."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "s0d08dxm1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0d08dxm1:s0",
+									"text": "How to Avoid Overpaying\n",
+									"marks": [
+										"strong"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "lxefn2qph",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "lxefn2qph:s0",
+									"text": "Use limit orders instead of market orders:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "lxefn2qph:s1",
+									"text": " Instead of accepting whatever price is sitting on top of the book, set the exact price you're willing to pay and let sellers come to you."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "0qjvb9acl",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "0qjvb9acl:s0",
+									"text": "Check order book depth:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "0qjvb9acl:s1",
+									"text": " Look at how many shares are actually sitting at each price level. If there are only $20 worth of shares at 60 cents, a $200 order will push your average entry price way up."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "hyo67pkvn",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "hyo67pkvn:s0",
+									"text": "Stick to active markets:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "hyo67pkvn:s1",
+									"text": " High-volume markets naturally attract market makers who keep spreads tight—often just a single cent wide."
+								}
+							]
+						}
+					],
+					"excerpt": "Seeing a 60% chance on the homepage doesn't always mean you can buy at 60 cents. Here is how order books and spreads affect your actual entry price."
+				},
+				"taxonomies": {
+					"tag": [
+						"beginners",
+						"guide",
+						"trading-tips"
+					]
+				}
+			},
+			{
+				"id": "posts:play-money-vs-real-money-forecasting",
+				"slug": "play-money-vs-real-money-forecasting",
+				"status": "draft",
+				"data": {
+					"title": "Play-Money vs. Real-Money Forecasting: Where Metaculus Fits In",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "jybgucvm0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "jybgucvm0:s0",
+									"text": "When people talk about prediction markets, they usually focus on real-money exchanges. But there is another side to the forecasting world that runs entirely on "
+								},
+								{
+									"_type": "span",
+									"_key": "jybgucvm0:s1",
+									"text": "reputation points",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "jybgucvm0:s2",
+									"text": " instead of dollars—led by platforms like Metaculus."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ev5scnp6e",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ev5scnp6e:s0",
+									"text": "Two Different Superpowers\n",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ev5scnp6e:s1",
+									"text": "Real-money markets shine when speed and liquidity matter. Because cash is on the line, traders react within seconds to breaking news, elections, or live events."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "592b3ho8i",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "592b3ho8i:s0",
+									"text": "Reputation-based forecasting platforms shine on long-term, complex questions—like whether a specific scientific breakthrough will happen by 2030, or how AI benchmarks will evolve over the next three years. Traders don't want to lock up real cash for five years with zero interest, so financial markets often stay quiet on distant timelines. On Metaculus, superforecasters write detailed, peer-reviewed breakdowns in the comments and update their probabilities purely to protect their track record."
+								}
+							]
+						}
+					],
+					"excerpt": "Not every prediction platform uses real cash. Reputation-based sites like Metaculus take a slower, research-heavy approach to the future."
+				},
+				"taxonomies": {
+					"tag": [
+						"forecasting",
+						"metaculus",
+						"community"
+					]
+				}
+			},
+			{
+				"id": "posts:trading-macro-events-prediction-markets",
+				"slug": "trading-macro-events-prediction-markets",
+				"status": "draft",
+				"data": {
+					"title": "Trading the Fed: How Macro Markets Predict Interest Rates and Inflation",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "uai87but2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "uai87but2:s0",
+									"text": "For decades, if you wanted to know what the financial world expected the Federal Reserve to do next, you had to decode complex CME FedWatch futures formulas. Prediction markets turned all of that math into a simple question: "
+								},
+								{
+									"_type": "span",
+									"_key": "uai87but2:s1",
+									"text": "\"Will the Fed cut rates by 25 basis points in January?\"",
+									"marks": [
+										"em"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p4ag2y321",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p4ag2y321:s0",
+									"text": "Why Macro Contracts Are So Popular\n",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "p4ag2y321:s1",
+									"text": "Economic markets—covering inflation (CPI), jobs reports, and GDP growth—have become some of the busiest corners of regulated exchanges like Kalshi. Unlike sports or pop culture, macro events are driven by hard numbers, scheduled release dates, and public central bank speeches."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "nm9hhbpjf",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "nm9hhbpjf:s0",
+									"text": "For everyday readers, these markets act like a cheat sheet for the economy. Instead of guessing what a Wall Street headline means for your wallet, you can look at the live contract price and see exactly how much weight the market puts on inflation cooling down."
+								}
+							]
+						}
+					],
+					"excerpt": "You don't need a bond trading desk to follow interest rate expectations anymore. Event contracts have turned Fed meetings into clear, readable probabilities."
+				},
+				"taxonomies": {
+					"tag": [
+						"kalshi",
+						"macro",
+						"economics"
+					]
+				}
+			},
+			{
+				"id": "posts:prediction-market-arbitrage-explained",
+				"slug": "prediction-market-arbitrage-explained",
+				"status": "draft",
+				"data": {
+					"title": "Cross-Platform Arbitrage: Why the Same Event Has Different Odds",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "v67p3067d",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "v67p3067d:s0",
+									"text": "If you compare a market on "
+								},
+								{
+									"_type": "span",
+									"_key": "v67p3067d:s1",
+									"text": "Polymarket",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "v67p3067d:s2",
+									"text": " with the exact same question on "
+								},
+								{
+									"_type": "span",
+									"_key": "v67p3067d:s3",
+									"text": "Kalshi",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "v67p3067d:s4",
+									"text": ", you'll rarely see identical numbers. One platform might price an outcome at 54%, while the other sits at 58%."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ejy2of0ul",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ejy2of0ul:s0",
+									"text": "On paper, that looks like "
+								},
+								{
+									"_type": "span",
+									"_key": "ejy2of0ul:s1",
+									"text": "free money",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ejy2of0ul:s2",
+									"text": "—buy Yes where it's cheap, buy No where it's cheap, and pocket the gap. In practice, a few real-world friction points keep those gaps alive:"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "1fltet7ah",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "1fltet7ah:s0",
+									"text": "Fees eat thin margins:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "1fltet7ah:s1",
+									"text": " Every platform takes a slightly different cut—some charge per contract, others use probability-weighted taker fees, and some keep certain categories fee-free. A 3% price gap disappears fast after fees."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8zqskwi5",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8zqskwi5:s0",
+									"text": "Different user crowds:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8zqskwi5:s1",
+									"text": " Crypto-native traders and traditional retail brokerage users don't always react to the same news at the same speed."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "alt3d5wq8",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "alt3d5wq8:s0",
+									"text": "Subtle rule differences:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "alt3d5wq8:s1",
+									"text": " Always double-check that both platforms use the exact same deadline and resolution criteria before assuming two markets are identical."
+								}
+							]
+						}
+					],
+					"excerpt": "Check the same question on two different sites and you will often see a 3% to 5% gap. Here is why those price differences exist."
+				},
+				"taxonomies": {
+					"tag": [
+						"platforms",
+						"strategy",
+						"odds"
+					]
+				}
+			},
+			{
+				"id": "posts:can-whales-manipulate-prediction-markets",
+				"slug": "can-whales-manipulate-prediction-markets",
+				"status": "draft",
+				"data": {
+					"title": "Can One Rich Trader Rig the Odds? The Truth About Market Whales",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "m8s4egzj0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "m8s4egzj0:s0",
+									"text": "Whenever a big market swings sharply without an obvious headline, social media immediately blames a \""
+								},
+								{
+									"_type": "span",
+									"_key": "m8s4egzj0:s1",
+									"text": "whale",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "m8s4egzj0:s2",
+									"text": "\"—a single trader with deep pockets trying to push the percentage up to create fake hype."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "379in9d6p",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "379in9d6p:s0",
+									"text": "Can someone temporarily move the needle with a massive buy order? Yes, especially in smaller markets. Can they keep it there? Almost never."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "joe2nru8f",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "joe2nru8f:s0",
+									"text": "Why Manipulation Is a Gift to Everyone Else\n",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "joe2nru8f:s1",
+									"text": "Prediction markets have a built-in self-healing mechanism: "
+								},
+								{
+									"_type": "span",
+									"_key": "joe2nru8f:s2",
+									"text": "greed",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "joe2nru8f:s3",
+									"text": ". Suppose the real chance of an event happening is 40%, and a whale dumps a million dollars to artificially push the price up to 65%. To every sharp trader watching that screen, "
+								},
+								{
+									"_type": "span",
+									"_key": "joe2nru8f:s4",
+									"text": "No shares",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "joe2nru8f:s5",
+									"text": " just went on a massive discount."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "m05vb37k6",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "m05vb37k6:s0",
+									"text": "Other traders immediately step in to buy the underpriced side, soaking up the whale's cash and dragging the probability right back toward reality. Trying to fake the odds in a deep market isn't a clever psy-op—it's just an expensive way to donate money to better-informed traders."
+								}
+							]
+						}
+					],
+					"excerpt": "Every election cycle, someone accuses a billionaire of buying up shares to fake momentum. Here is why manipulating a liquid market rarely works for long."
+				},
+				"taxonomies": {
+					"tag": [
+						"market-psychology",
+						"whales",
+						"analysis"
+					]
+				}
+			},
+			{
+				"id": "posts:why-wall-street-watches-prediction-markets",
+				"slug": "why-wall-street-watches-prediction-markets",
+				"status": "draft",
+				"data": {
+					"title": "Why Wall Street and Journalists Are Obsessed With Event Contracts",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "dwlf5hezc",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "dwlf5hezc:s0",
+									"text": "A few years ago, citing a prediction market in a serious financial report would get you laughed out of the room. Today, major news networks put "
+								},
+								{
+									"_type": "span",
+									"_key": "dwlf5hezc:s1",
+									"text": "live market probabilities",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "dwlf5hezc:s2",
+									"text": " right next to traditional polling averages, and Wall Street desks keep them open on a second monitor."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "4hbjz79r0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "4hbjz79r0:s0",
+									"text": "Speed Beats Everything\n",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "4hbjz79r0:s1",
+									"text": "Traditional data is slow. Economic surveys take weeks to compile, and political polls often reflect what people thought four days ago. A liquid prediction market digests breaking news in seconds. When a central bank official drops a subtle hint during a press conference, the odds on the next rate cut shift before the transcript is even published."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "7s73wi7dx",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "7s73wi7dx:s0",
+									"text": "Hedging Real-World Risk\n",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "7s73wi7dx:s1",
+									"text": "Businesses are also starting to see these markets as practical insurance. If an import company knows its costs will spike if a specific tariff passes, buying shares in that outcome acts as a simple, direct hedge—no complex Wall Street derivatives required."
+								}
+							]
+						}
+					],
+					"excerpt": "Prediction markets aren't just for internet traders anymore. Newsrooms and hedge funds now treat live market odds like a real-time news ticker."
+				},
+				"taxonomies": {
+					"tag": [
+						"trends",
+						"finance",
+						"news"
+					]
+				}
+			},
+			{
+				"id": "posts:how-prediction-markets-resolve-outcomes",
+				"slug": "how-prediction-markets-resolve-outcomes",
+				"status": "draft",
+				"data": {
+					"title": "How Prediction Markets Decide Who Won (Without a Referee)",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "jepx2k4jc",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "jepx2k4jc:s0",
+									"text": "Buying shares in an outcome is the easy part. The real test of any prediction market happens at the finish line: "
+								},
+								{
+									"_type": "span",
+									"_key": "jepx2k4jc:s1",
+									"text": "how do you prove what actually happened?",
+									"marks": [
+										"strong"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "puqlot4nh",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "puqlot4nh:s0",
+									"text": "For a basketball game or an interest rate decision, the answer is obvious. But what about a market asking, "
+								},
+								{
+									"_type": "span",
+									"_key": "puqlot4nh:s1",
+									"text": "\"Will Company X launch its new AI model before Friday?\"",
+									"marks": [
+										"em"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kt2sqa9yb",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kt2sqa9yb:s0",
+									"text": "What counts as a \"launch\"—a blog post, a waitlist, or public access?"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "uqtqp1vqc",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "uqtqp1vqc:s0",
+									"text": "The Rulebook Matters More Than the Headline\n",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "uqtqp1vqc:s1",
+									"text": "Every reputable market comes with a resolution source written into the contract rules before trading even starts. Regulated exchanges like Kalshi rely on official government reports or named news outlets. Decentralized platforms like Polymarket use blockchain-based oracle systems (like UMA), where token holders can propose an outcome and dispute it if someone tries to cheat the result."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "45xpaxq24",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "45xpaxq24:s0",
+									"text": "The Golden Rule for Traders\n",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "45xpaxq24:s1",
+									"text": "Never trade based on the title alone. Two markets with nearly identical headlines can resolve differently just because one cites the Associated Press and the other cites an official government press release."
+								}
+							]
+						}
+					],
+					"excerpt": "When a market closes, someone has to flip the switch and pay out the winners. Here is how platforms settle tricky real-world questions."
+				},
+				"taxonomies": {
+					"tag": [
+						"mechanics",
+						"explainer",
+						"beginners"
+					]
+				}
+			},
+			{
+				"id": "posts:polymarket-vs-kalshi-explained",
+				"slug": "polymarket-vs-kalshi-explained",
+				"status": "draft",
+				"data": {
+					"title": "Polymarket vs. Kalshi: Two Giants, Two Very Different Worlds",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "gi45ccrgi",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "gi45ccrgi:s0",
+									"text": "If you spend five minutes looking into prediction markets, two names pop up everywhere: "
+								},
+								{
+									"_type": "span",
+									"_key": "gi45ccrgi:s1",
+									"text": "Polymarket",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "gi45ccrgi:s2",
+									"text": " and "
+								},
+								{
+									"_type": "span",
+									"_key": "gi45ccrgi:s3",
+									"text": "Kalshi",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "gi45ccrgi:s4",
+									"text": ". On the surface, they look like twins—both let you buy Yes or No shares on politics, sports, crypto, and major headlines. Under the hood, though, they couldn't be more different."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ultae2kgw",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ultae2kgw:s0",
+									"text": "The Crypto-Native Powerhouse vs. The Regulated Exchange\n",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ultae2kgw:s1",
+									"text": "Polymarket grew up on crypto rails, running on the Polygon blockchain where trades settle in digital dollars (USDC). Because it's built around open crypto infrastructure, it moves fast and attracts massive global liquidity—especially around geopolitics, elections, and internet culture."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "vjytukwqz",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "vjytukwqz:s0",
+									"text": "Kalshi took the opposite route. It operates as a federally regulated exchange in the U.S. under CFTC oversight, meaning you fund your account with regular bank transfers or debit cards in plain old U.S. dollars."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "t6pu7xni6",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "t6pu7xni6:s0",
+									"text": "Which one has better markets?\n",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "t6pu7xni6:s1",
+									"text": "It depends on what you're watching. Kalshi has leaned heavily into mainstream U.S. sports, economic data drops like CPI inflation prints, and weather events. Polymarket tends to dominate global politics, world events, and fast-moving niche stories that wouldn't clear a traditional compliance committee overnight."
+								}
+							]
+						}
+					],
+					"excerpt": "Both let you trade on real-world outcomes, yet they run on completely different rails. \nHere is how the two biggest names in prediction markets stack up."
+				},
+				"taxonomies": {
+					"tag": [
+						"platforms",
+						"polymarket",
+						"kalshi",
+						"comparison"
+					]
+				}
+			}
+		]
+	}
+}
