@@ -24,7 +24,7 @@ export default defineConfig({
 				name: "prediction-market-hub-media",
 			}),
 			EMDASH_ROOMS: bindings.durableObject({
-				worker: "my-emdash-site",
+				worker: "prediction-market-hub",
 				exportName: "EmDashRoom",
 			}),
 			// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
