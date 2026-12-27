@@ -1,0 +1,196 @@
+---
+import type { ContentEntry, InferCollectionData } from "emdash";
+import {
+	decodeSlug,
+	getBylineBySlug,
+	getEntriesByByline,
+	getTermsForEntries,
+} from "emdash";
+import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
+
+type PostEntry = ContentEntry<InferCollectionData<"posts">>;
+
+const slug = decodeSlug(Astro.params.slug);
+const byline = slug ? await getBylineBySlug(slug) : null;
+
+if (!byline) {
+	return Astro.rewrite("/404");
+}
+
+const rawPosts = await getEntriesByByline(
+	"posts",
+	byline.translationGroup ?? byline.id,
+	{
+		orderBy: { published_at: "desc" },
+		limit: 50,
+	},
+);
+const posts = rawPosts as unknown as PostEntry[];
+const tagsByEntry = await getTermsForEntries(
+	"posts",
+	posts.map((post) => post.data.id),
+	"tag",
+);
+const postsWithTags = posts.map((post) => ({
+	post,
+	tags: (tagsByEntry.get(post.data.id) ?? []).map((tag) => ({
+		slug: tag.slug,
+		label: tag.label,
+	})),
+}));
+
+const role =
+	typeof byline.customFields?.role === "string"
+		? byline.customFields.role
+		: null;
+const avatarSrc = byline.avatarStorageKey
+	? (Astro.locals.emdash?.getPublicMediaUrl?.(byline.avatarStorageKey) ??
+		`/_emdash/api/media/file/${byline.avatarStorageKey.split("/").map(encodeURIComponent).join("/")}`)
+	: null;
+const initials = byline.displayName
+	.split(/\s+/)
+	.filter(Boolean)
+	.slice(0, 2)
+	.map((word) => [...word][0]?.toUpperCase() ?? "")
+	.join("");
+---
+
+<Base
+	title={byline.displayName}
+	description={byline.bio ?? `Articles by ${byline.displayName}.`}
+>
+	<header class="band intro author-header">
+		<div class="frame">
+			<p class="eyebrow">Author</p>
+			<div class="author-profile">
+				{
+					avatarSrc ? (
+						<img
+							src={avatarSrc}
+							alt={`${byline.displayName} avatar`}
+							class="author-profile__avatar"
+							loading="eager"
+							decoding="async"
+						/>
+					) : (
+						<span
+							class="author-profile__avatar author-profile__avatar--initials"
+							aria-hidden="true"
+						>
+							{initials}
+						</span>
+					)
+				}
+				<div class="author-profile__text">
+					<h1 class="intro__title author-profile__name">{byline.displayName}</h1>
+					{role && <p class="author-profile__role">{role}</p>}
+					{
+						byline.bio && (
+							<p class="intro__lead author-profile__bio">{byline.bio}</p>
+						)
+					}
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<section class="band section" aria-labelledby="author-articles">
+		<div class="frame">
+			<div class="section-head">
+				<h2 id="author-articles" class="section-head__title">
+					Articles by {byline.displayName}
+				</h2>
+				<a href="/posts" class="arrow-link">
+					All posts
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.75"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M5 12h14"></path>
+						<path d="m12 5 7 7-7 7"></path>
+					</svg>
+				</a>
+			</div>
+
+			{
+				postsWithTags.length > 0 ? (
+					<div class="post-grid">
+						{postsWithTags.map(({ post, tags }) => (
+							<PostCard post={post} tags={tags} variant="card" />
+						))}
+					</div>
+				) : (
+					<div class="empty-state">
+						<h2 class="empty-state__title">No articles yet</h2>
+						<p class="empty-state__text">
+							Published work by {byline.displayName} will appear here.
+						</p>
+					</div>
+				)
+			}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.author-profile {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--spacing-6);
+		margin-block-start: var(--spacing-5);
+	}
+
+	.author-profile__avatar {
+		flex-shrink: 0;
+		width: clamp(4.5rem, 3.5rem + 2vw, 6rem);
+		height: clamp(4.5rem, 3.5rem + 2vw, 6rem);
+		border-radius: var(--radius-full);
+		object-fit: cover;
+		background: var(--color-fill);
+		outline: 1px solid var(--color-media-outline);
+		outline-offset: -1px;
+	}
+
+	.author-profile__avatar--initials {
+		display: grid;
+		place-items: center;
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xl);
+		font-weight: 500;
+		color: var(--color-text-secondary);
+	}
+
+	.author-profile__text {
+		min-width: 0;
+	}
+
+	.author-profile__name {
+		margin: 0;
+	}
+
+	.author-profile__role {
+		margin-block-start: var(--spacing-2);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		letter-spacing: var(--tracking-wider);
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.author-profile__bio {
+		max-width: var(--content-width);
+		margin-block-start: var(--spacing-4);
+	}
+
+	@media (max-width: 560px) {
+		.author-profile {
+			gap: var(--spacing-4);
+		}
+	}
+</style>

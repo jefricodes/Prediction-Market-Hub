@@ -11,11 +11,11 @@ import Pagination from "../../components/Pagination.astro";
 
 const slug = decodeSlug(Astro.params.slug);
 const termsResult = await getTaxonomyTermsWithCacheHint("category", {
-	includeCounts: false,
+	includeCounts: true,
 });
 const term = slug ? termsResult.data.find((item) => item.slug === slug) : null;
 
-if (!term) {
+if (!term || (term.count ?? 0) === 0) {
 	return Astro.rewrite("/404");
 }
 
@@ -30,6 +30,10 @@ const {
 	limit: 20,
 	cursor,
 });
+
+if (!cursor && posts.length === 0) {
+	return Astro.rewrite("/404");
+}
 
 if (Astro.cache?.enabled) {
 	Astro.cache.set(termsResult.cacheHint);

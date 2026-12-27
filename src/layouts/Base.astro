@@ -1,16 +1,18 @@
 ---
 import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
-import {
-	WidgetArea,
-	EmDashHead,
-	EmDashBodyStart,
-	EmDashBodyEnd,
-} from "emdash/ui";
-import { createPublicPageContext } from "emdash/page";
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
+import { createPublicPageContext, safeJsonLdSerialize } from "emdash/page";
 import LiveSearch from "emdash/ui/search";
 import { Font } from "astro:assets";
 import { getSiteLocale } from "../utils/locale";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import SiteWidgetArea from "../components/SiteWidgetArea.astro";
+import {
+	absoluteUrl,
+	canonicalUrlForPath,
+	resolveRobots,
+	resolveSiteUrl,
+} from "../utils/site-url";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -19,7 +21,6 @@ interface Props {
 	pageTitle?: string | null;
 	description?: string | null;
 	image?: string | null;
-	canonical?: string | null;
 	robots?: string | null;
 	type?: "website" | "article";
 	publishedTime?: string | null;
@@ -27,6 +28,8 @@ interface Props {
 	author?: string | null;
 	/** Pass content reference for plugin page contributions on content pages */
 	content?: { collection: string; id: string; slug?: string | null };
+	/** Optional breadcrumb trail; emitted as BreadcrumbList JSON-LD when present */
+	breadcrumbs?: Array<{ name: string; url: string }> | null;
 }
 
 const {
@@ -34,13 +37,13 @@ const {
 	pageTitle,
 	description,
 	image,
-	canonical,
 	robots,
 	type = "website",
 	publishedTime,
 	modifiedTime,
 	author,
 	content,
+	breadcrumbs,
 } = Astro.props;
 const [settingsResult, menuResult] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
@@ -63,6 +66,31 @@ const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
 const menu = menuResult.data;
 const menuItems = menu?.items ?? [];
 
+// Site origin, canonical path, and indexing policy all come from the single
+// SITE_URL source plus the request host (localhost / *.workers.dev are noindex).
+const siteUrl = resolveSiteUrl();
+const canonicalPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const canonical = canonicalUrlForPath(canonicalPath);
+const robotsDirective = resolveRobots(robots, Astro.url, Astro.request);
+const resolvedBreadcrumbs = breadcrumbs?.length
+	? breadcrumbs.map((item) => ({
+			name: item.name,
+			url: absoluteUrl(item.url),
+		}))
+	: undefined;
+const breadcrumbJsonLd = resolvedBreadcrumbs
+	? {
+			"@context": "https://schema.org",
+			"@type": "BreadcrumbList",
+			itemListElement: resolvedBreadcrumbs.map((item, index) => ({
+				"@type": "ListItem",
+				position: index + 1,
+				name: item.name,
+				item: item.url,
+			})),
+		}
+	: null;
+
 // Build public page context for plugin contributions
 // SEO data is passed here and rendered securely by EmDashHead
 const pageCtx = createPublicPageContext({
@@ -75,9 +103,11 @@ const pageCtx = createPublicPageContext({
 	canonical,
 	image,
 	content,
-	seo: { ogImage: image, robots },
+	seo: { ogImage: image, robots: robotsDirective },
 	articleMeta: { publishedTime, modifiedTime, author },
 	siteName: siteTitle,
+	siteUrl: siteUrl.origin,
+	breadcrumbs: resolvedBreadcrumbs,
 });
 
 // Check if user is logged in (for showing admin link)
@@ -85,6 +115,26 @@ const isLoggedIn = !!Astro.locals.user;
 
 const TRAILING_SLASH = /\/$/;
 const currentPath = Astro.url.pathname.replace(TRAILING_SLASH, "") || "/";
+
+// Contact belongs to the legal/contact column in the footer instead of
+// duplicating itself under Navigate.
+const footerMenuItems = menuItems.filter((item) => {
+	try {
+		return (
+			(new URL(item.url, Astro.url).pathname.replace(TRAILING_SLASH, "") ||
+				"/") !== "/contact"
+		);
+	} catch {
+		return true;
+	}
+});
+
+const footerLegalLinks = [
+	{ label: "Editorial Policy", href: "/editorial-policy" },
+	{ label: "Privacy Policy", href: "/privacy-policy" },
+	{ label: "Disclaimer", href: "/disclaimer" },
+	{ label: "Contact", href: "/contact" },
+];
 
 /** "page" for the current page, "true" for its parent section (e.g. Posts on a post). */
 function navCurrent(url: string): "page" | "true" | undefined {
@@ -116,6 +166,14 @@ const year = new Date().getFullYear();
 		<Font cssVariable="--font-mono" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
+		{
+			breadcrumbJsonLd && (
+				<script
+					type="application/ld+json"
+					set:html={safeJsonLdSerialize(breadcrumbJsonLd)}
+				/>
+			)
+		}
 		<link
 			rel="alternate"
 			type="application/rss+xml"
@@ -283,13 +341,13 @@ const year = new Date().getFullYear();
 					{siteTagline && <p class="site-footer__tagline">{siteTagline}</p>}
 				</div>
 				{
-					menuItems.length > 0 && (
+					footerMenuItems.length > 0 && (
 						<nav class="site-footer__col" aria-labelledby="footer-navigate">
 							<h2 id="footer-navigate" class="eyebrow">
 								Navigate
 							</h2>
 							<ul class="site-footer__links">
-								{menuItems.map((item) => (
+								{footerMenuItems.map((item) => (
 									<li>
 										<a
 											href={item.url}
@@ -332,8 +390,18 @@ const year = new Date().getFullYear();
 						</li>
 					</ul>
 				</div>
+				<nav class="site-footer__col" aria-labelledby="footer-legal">
+					<h2 id="footer-legal" class="eyebrow">Legal &amp; Contact</h2>
+					<ul class="site-footer__links">
+						{footerLegalLinks.map((link) => (
+							<li>
+								<a href={link.href}>{link.label}</a>
+							</li>
+						))}
+					</ul>
+				</nav>
 				<div class="site-footer__col site-footer__widgets">
-					<WidgetArea name="footer" />
+					<SiteWidgetArea name="footer" />
 				</div>
 			</div>
 			<div class="band site-footer__bottom">
@@ -1287,7 +1355,7 @@ const year = new Date().getFullYear();
 			/* Footer */
 			.site-footer__grid {
 				display: grid;
-				grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+				grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
 				gap: var(--spacing-10);
 				padding-block: var(--spacing-16) var(--spacing-12);
 			}

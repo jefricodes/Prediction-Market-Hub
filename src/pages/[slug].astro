@@ -1,0 +1,29 @@
+---
+import { getEmDashEntry, decodeSlug } from "emdash";
+import PageArticle from "../components/PageArticle.astro";
+
+// Root-level policy pages served from the EmDash `pages` collection.
+// Static routes such as /about, /posts, and /search take precedence.
+const POLICY_SLUGS = new Set([
+	"editorial-policy",
+	"privacy-policy",
+	"disclaimer",
+]);
+
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug || !POLICY_SLUGS.has(slug)) {
+	return Astro.rewrite("/404");
+}
+
+const { entry: page, error, cacheHint } = await getEmDashEntry("pages", slug);
+if (error) throw error;
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+if (!page) {
+	return Astro.rewrite("/404");
+}
+---
+
+<PageArticle page={page} slug={slug} />

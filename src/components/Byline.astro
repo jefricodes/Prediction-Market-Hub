@@ -23,6 +23,7 @@ const WHITESPACE = /\s+/;
 
 const people = bylines.map(({ byline, roleLabel }) => ({
 	name: byline.displayName,
+	slug: byline.slug,
 	role: roleLabel,
 	src: byline.avatarStorageKey
 		? (Astro.locals.emdash?.getPublicMediaUrl?.(byline.avatarStorageKey) ??
@@ -61,7 +62,12 @@ const hidden = people.slice(max).map((person) => person.name);
 						</span>
 					)}
 					<span class="byline-list__text">
-						<span class="byline-list__name">{person.name}</span>
+						<a
+							href={`/authors/${person.slug}`}
+							class="byline-list__name byline__link"
+						>
+							{person.name}
+						</a>
 						{person.role && (
 							<span class="byline-list__role">{person.role}</span>
 						)}
@@ -100,7 +106,12 @@ const hidden = people.slice(max).map((person) => person.name);
 							(index === shown.length - 1 && hidden.length === 0
 								? " and "
 								: ", ")}
-						{name}
+						<a
+							href={`/authors/${people[index].slug}`}
+							class="byline__link"
+						>
+							{name}
+						</a>
 					</>
 				))}
 				{hidden.length > 0 && (
@@ -185,6 +196,19 @@ const hidden = people.slice(max).map((person) => person.name);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	.byline__link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.byline__link:hover {
+		color: var(--color-text);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: var(--color-border-strong);
+		text-underline-offset: 0.18em;
 	}
 
 	.byline__more {
