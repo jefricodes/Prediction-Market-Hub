@@ -3,14 +3,18 @@ import { getEmDashCollection, getSiteSettings } from "emdash";
 
 import { getSiteLocale } from "../utils/locale";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { resolveSiteUrl } from "../utils/site-url";
 
-export const GET: APIRoute = async ({ site, url }) => {
-	const siteUrl = site ?? new URL(url.origin);
+export const prerender = false;
+
+export const GET: APIRoute = async () => {
+	const siteUrl = resolveSiteUrl();
 	const { siteTitle, siteTagline } = resolveBlogSiteIdentity(await getSiteSettings());
 
 	const { entries: posts } = await getEmDashCollection("posts", {
+		status: "published",
 		orderBy: { published_at: "desc" },
-		limit: 20,
+		limit: 1000,
 	});
 
 	const items = posts

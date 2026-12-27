@@ -7,14 +7,15 @@ import {
 	decodeSlug,
 	getSiteSettings,
 } from "emdash";
-import { Image, PortableText, WidgetArea } from "emdash/ui";
-import { Comments, CommentForm } from "emdash/ui/comments";
+import { Image, PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import Byline from "../../components/Byline.astro";
 import PostCard from "../../components/PostCard.astro";
+import SiteWidgetArea from "../../components/SiteWidgetArea.astro";
 import { formatDate } from "../../utils/locale";
 import { getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+import { resolveSiteUrl } from "../../utils/site-url";
 import "../../styles/prose.css";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -26,6 +27,7 @@ if (!slug) {
 const { entry: post, error, cacheHint } = await getEmDashEntry("posts", slug);
 if (error) throw error;
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const siteUrl = resolveSiteUrl();
 
 if (!post) {
 	return Astro.rewrite("/404");
@@ -40,7 +42,7 @@ function getImageUrl(img: unknown): string | undefined {
 	if (typeof image.src === "string" && image.src) {
 		return image.src.startsWith("http")
 			? image.src
-			: `${Astro.url.origin}${image.src}`;
+			: `${siteUrl.origin}${image.src}`;
 	}
 	// Build from storageKey for local images
 	const meta = image.meta as Record<string, unknown> | undefined;
@@ -48,7 +50,7 @@ function getImageUrl(img: unknown): string | undefined {
 		(typeof meta?.storageKey === "string" ? meta.storageKey : undefined) ||
 		(typeof image.id === "string" ? image.id : undefined);
 	if (storageKey) {
-		return `${Astro.url.origin}/_emdash/api/media/file/${storageKey}`;
+		return `${siteUrl.origin}/_emdash/api/media/file/${storageKey}`;
 	}
 	return undefined;
 }
@@ -58,13 +60,32 @@ const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
 // Generate SEO meta from content
 const seo = getSeoMeta(post, {
 	siteTitle,
-	siteUrl: Astro.url.origin,
+	siteUrl: siteUrl.origin,
 	path: Astro.url.pathname.replace(/\/$/, ""),
 	defaultOgImage: featuredImageUrl,
 });
 
 // Bylines are already hydrated by getEmDashEntry
 const bylines = post.data.bylines ?? [];
+const primaryByline = bylines[0] ?? null;
+const primaryBylineRole =
+	primaryByline?.roleLabel ??
+	(typeof primaryByline?.byline.customFields?.role === "string"
+		? primaryByline.byline.customFields.role
+		: null);
+const primaryBylineAvatar = primaryByline?.byline.avatarStorageKey
+	? (Astro.locals.emdash?.getPublicMediaUrl?.(
+			primaryByline.byline.avatarStorageKey,
+		) ??
+		`/_emdash/api/media/file/${primaryByline.byline.avatarStorageKey.split("/").map(encodeURIComponent).join("/")}`)
+	: null;
+const primaryBylineInitials =
+	primaryByline?.byline.displayName
+		.split(/\s+/)
+		.filter(Boolean)
+		.slice(0, 2)
+		.map((word) => [...word][0]?.toUpperCase() ?? "")
+		.join("") ?? "";
 
 // Get reading time
 const readingTime = getReadingTime(post.data.content);
@@ -115,12 +136,17 @@ const hasHeadings = (post.data.content ?? []).some(
 	pageTitle={seo.ogTitle}
 	description={seo.description}
 	image={seo.ogImage}
-	canonical={seo.canonical}
 	robots={seo.robots}
 	type="article"
 	publishedTime={post.data.publishedAt?.toISOString() ?? null}
 	modifiedTime={post.data.updatedAt.toISOString()}
+	author={primaryByline?.byline.displayName ?? null}
 	content={{ collection: "posts", id: post.data.id, slug }}
+	breadcrumbs={[
+		{ name: "Home", url: "/" },
+		{ name: "Posts", url: "/posts" },
+		{ name: post.data.title, url: `/posts/${post.id}` },
+	]}
 >
 	<article class="post">
 		<header class="intro post-header">
@@ -237,11 +263,62 @@ const hasHeadings = (post.data.content ?? []).some(
 						<PortableText value={post.data.content} />
 					</div>
 
-					<section class="post-comments" aria-labelledby="comments-title">
-						<h2 id="comments-title" class="eyebrow">Discussion</h2>
-						<Comments collection="posts" contentId={post.data.id} threaded />
-						<CommentForm collection="posts" contentId={post.data.id} />
-					</section>
+					{
+						primaryByline && (
+							<section class="post-author" aria-labelledby="post-author-title">
+								{primaryBylineAvatar ? (
+									<img
+										src={primaryBylineAvatar}
+										alt=""
+										class="post-author__avatar"
+										loading="lazy"
+										decoding="async"
+									/>
+								) : (
+									<span
+										class="post-author__avatar post-author__avatar--initials"
+										aria-hidden="true"
+									>
+										{primaryBylineInitials}
+									</span>
+								)}
+								<div class="post-author__body">
+									<p id="post-author-title" class="eyebrow">
+										About the author
+									</p>
+									<p class="post-author__name">
+										<a href={`/authors/${primaryByline.byline.slug}`}>
+											{primaryByline.byline.displayName}
+										</a>
+										{primaryBylineRole && (
+											<span class="post-author__role">{primaryBylineRole}</span>
+										)}
+									</p>
+									{primaryByline.byline.bio && (
+										<p class="post-author__bio">{primaryByline.byline.bio}</p>
+									)}
+									<a
+										href={`/authors/${primaryByline.byline.slug}`}
+										class="arrow-link post-author__link"
+									>
+										More from {primaryByline.byline.displayName}
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.75"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M5 12h14" />
+											<path d="m12 5 7 7-7 7" />
+										</svg>
+									</a>
+								</div>
+							</section>
+						)
+					}
 				</div>
 
 				<div class="post-rail">
@@ -257,7 +334,7 @@ const hasHeadings = (post.data.content ?? []).some(
 
 					<aside class="post-widgets" aria-labelledby="widgets-title">
 						<h2 id="widgets-title" class="sr-only">More from the blog</h2>
-						<WidgetArea name="sidebar" />
+						<SiteWidgetArea name="sidebar" />
 					</aside>
 				</div>
 			</div>
@@ -437,7 +514,7 @@ const hasHeadings = (post.data.content ?? []).some(
 	.post-hero__media {
 		position: relative;
 		overflow: hidden;
-		aspect-ratio: 2 / 1;
+		aspect-ratio: 16 / 9;
 		border-radius: var(--radius-xl);
 		background: var(--color-fill);
 	}
@@ -459,7 +536,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		object-fit: cover;
 	}
 
-	/* Body: one reading column, widgets after the comments */
+	/* Body: one reading column with sidebar widgets */
 	.post-layout {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -592,156 +669,84 @@ const hasHeadings = (post.data.content ?? []).some(
 		}
 	}
 
-	/* Comments */
-	.post-comments {
+	/* Author bio card */
+	.post-author {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--spacing-4);
 		margin-block-start: var(--spacing-16);
-		padding-block-start: var(--spacing-10);
+		padding-block-start: var(--spacing-8);
 		border-block-start: 1px solid var(--color-border);
 	}
 
-	:global(.post-comments:not(:has(.ec-comments, .ec-comment-form))) {
-		display: none;
+	.post-author__avatar {
+		flex-shrink: 0;
+		width: 3rem;
+		height: 3rem;
+		border-radius: var(--radius-full);
+		object-fit: cover;
+		background: var(--color-fill);
+		outline: 1px solid var(--color-media-outline);
+		outline-offset: -1px;
 	}
 
-	.post-comments h2 {
-		margin-block-end: var(--spacing-3);
-	}
-
-	.post-comments :global(.ec-comments) {
-		--ec-comment-border: 1px solid var(--color-border);
-		--ec-comment-gap: var(--spacing-6);
-		--ec-comment-indent: var(--spacing-5);
-	}
-
-	.post-comments :global(.ec-comments-heading) {
-		margin-block-end: var(--spacing-8);
-		font-size: var(--font-size-2xl);
-	}
-
-	.post-comments :global(.ec-comment-header) {
-		gap: var(--spacing-1) var(--spacing-3);
-	}
-
-	.post-comments :global(.ec-comment-author) {
-		font-size: var(--font-size-sm);
-		color: var(--color-text);
-	}
-
-	.post-comments :global(.ec-comment-date) {
-		opacity: 1;
-		color: var(--color-muted);
-		font-size: var(--font-size-xs);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.post-comments :global(.ec-comment-body) {
-		line-height: var(--leading-relaxed);
-		color: var(--color-text);
-	}
-
-	.post-comments :global(.ec-comment-replies) {
-		padding-left: 0;
-		padding-inline-start: var(--ec-comment-indent);
-		border-inline-start: 1px solid var(--color-border);
-	}
-
-	/* Clipping keeps the form's off-screen honeypot from widening RTL pages */
-	.post-comments :global(.ec-comment-form) {
-		position: relative;
-		overflow: clip;
-		margin-block-start: var(--spacing-8);
-		padding: clamp(1rem, 0.5rem + 2vw, 1.5rem);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-card);
-	}
-
-	.post-comments :global(.ec-comment-form-field span) {
+	.post-author__avatar--initials {
+		display: grid;
+		place-items: center;
+		font-family: var(--font-mono);
 		font-size: var(--font-size-sm);
 		font-weight: 500;
-		color: var(--color-text);
-	}
-
-	.post-comments :global(.ec-comment-form .ec-comment-form-field input),
-	.post-comments :global(.ec-comment-form .ec-comment-form-field textarea) {
-		padding: var(--spacing-2) var(--spacing-3);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius);
-		background: var(--color-bg);
-		color: var(--color-text);
-		font-size: var(--font-size-base);
-		transition:
-			border-color var(--transition-fast),
-			box-shadow var(--transition-fast);
-	}
-
-	.post-comments :global(.ec-comment-form .ec-comment-form-field input) {
-		height: 40px;
-	}
-
-	.post-comments :global(.ec-comment-form .ec-comment-form-field textarea) {
-		min-height: 7.5rem;
-		line-height: var(--leading-normal);
-		resize: vertical;
-	}
-
-	.post-comments
-		:global(
-			.ec-comment-form .ec-comment-form-field :is(input, textarea):hover
-		) {
-		border-color: var(--color-border-strong);
-	}
-
-	.post-comments
-		:global(
-			.ec-comment-form .ec-comment-form-field :is(input, textarea):focus
-		) {
-		outline: 2px solid transparent;
-		border-color: var(--color-muted);
-		box-shadow: 0 0 0 3px var(--color-brand-ring);
-	}
-
-	.post-comments :global(.ec-comment-form .ec-comment-user-info) {
-		border: 0;
-		border-radius: var(--radius);
-		background: var(--color-fill);
 		color: var(--color-text-secondary);
 	}
 
-	.post-comments :global(.ec-comment-user-email::before) {
-		margin-right: 0;
-		margin-inline-end: var(--spacing-2);
+	.post-author__body {
+		min-width: 0;
 	}
 
-	.post-comments :global(.ec-comment-form-submit) {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		height: 40px;
-		margin-block-start: var(--spacing-4);
-		padding: 0 var(--spacing-5);
-		border-radius: var(--radius-full);
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		font-size: var(--font-size-sm);
+	.post-author__body .eyebrow {
+		margin-block-end: var(--spacing-2);
+	}
+
+	.post-author__name {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--spacing-2) var(--spacing-3);
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.post-author__name a {
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.post-author__name a:hover {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: var(--color-border-strong);
+		text-underline-offset: 0.18em;
+	}
+
+	.post-author__role {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
 		font-weight: 500;
-		line-height: 1;
-		transition:
-			background-color var(--transition-fast),
-			scale var(--transition-fast);
+		letter-spacing: var(--tracking-wider);
+		text-transform: uppercase;
+		color: var(--color-muted);
 	}
 
-	.post-comments :global(.ec-comment-form-submit:hover:not(:disabled)) {
-		background: var(--color-brand-hover);
+	.post-author__bio {
+		margin-block-start: var(--spacing-2);
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
 	}
 
-	.post-comments :global(.ec-comment-form-submit:active:not(:disabled)) {
-		scale: 0.96;
-	}
-
-	.post-comments :global(.ec-comment-form-submit:focus-visible) {
-		outline: 2px solid var(--color-brand);
-		outline-offset: 2px;
+	.post-author__link {
+		margin-block-start: var(--spacing-4);
+		font-size: var(--font-size-sm);
 	}
 
 	/* Sidebar widgets */
@@ -1015,7 +1020,6 @@ const hasHeadings = (post.data.content ?? []).some(
 		}
 
 		.post-hero__media {
-			aspect-ratio: 16 / 9;
 			border-radius: var(--radius-lg);
 		}
 
